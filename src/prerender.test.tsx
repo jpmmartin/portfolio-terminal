@@ -152,6 +152,8 @@ describe('the terminal', () => {
   it('starts in the theme and the language of the last visit', async () => {
     localStorage.setItem('theme', 'light');
     localStorage.setItem('lang', 'es');
+    // With a slash too many, the address still opens.
+    history.replaceState(null, '', `${location.origin}//`);
     open('/index.html');
     runScript();
     expect(document.documentElement).toHaveAttribute('data-theme', 'light');

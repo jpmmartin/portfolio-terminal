@@ -57,8 +57,8 @@ export function initialLang(search: string): Lang {
 /** Also in the address, so that a copied link opens in the same language. */
 export function saveLang(lang: Lang): void {
   write(KEYS.lang, lang);
-  const search = lang === DEFAULT_LANG ? '' : `?lang=${lang}`;
-  history.replaceState(null, '', location.pathname + search);
+  const url = lang === DEFAULT_LANG ? './' : `?lang=${lang}`;
+  history.replaceState(null, '', url);
 }
 
 /** Dark unless the visitor chooses otherwise: it is how the site was drawn. */
