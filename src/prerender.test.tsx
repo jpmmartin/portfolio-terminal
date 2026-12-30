@@ -176,7 +176,11 @@ describe('the terminal', () => {
     expect(meta()).toBeInTheDocument();
     open('/en/index.html');
     expect(meta()).not.toBeInTheDocument();
-    expect(document.querySelector('[translate]')).not.toBeInTheDocument();
+    const kept = [...document.querySelectorAll('[translate="no"]')];
+    expect(kept).not.toHaveLength(0);
+    for (const { textContent } of kept) {
+      expect(JSON.stringify(contact), 'an address').toContain(textContent);
+    }
   });
 
   it('goes on from what was scrolled and pressed before it worked', async () => {
