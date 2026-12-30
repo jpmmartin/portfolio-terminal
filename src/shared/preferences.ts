@@ -12,6 +12,14 @@ const KEYS = { lang: 'lang', theme: 'theme' } as const;
 export const THEME_SCRIPT = `(f=>{f();addEventListener('pageshow',f)})(()=>{try{const t=localStorage.getItem('${KEYS.theme}');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch{}});`;
 export const LANG_SCRIPT = `try{const l=new URLSearchParams(location.search).get('lang')??localStorage.getItem('${KEYS.lang}');if(l==='es')document.documentElement.lang=l}catch{}`;
 
+/**
+ * Which buttons of the terminal have been pressed, by their position, before the
+ * ones that work arrive. See `main.tsx`. That copy is always in English, so its
+ * button for Spanish does not count when the terminal starts in Spanish: there it
+ * is the one for English.
+ */
+export const PRESS_SCRIPT = `addEventListener('click',e=>{const b=e.target.closest('button'),i=[...document.querySelectorAll('.prerendered button')].indexOf(b),d=document.getElementById('root').dataset;if(i>=0&&b.closest('#root [lang]')?.lang!==document.documentElement.lang)d.pressed=(d.pressed??'')+' '+i});`;
+
 // Storage throws when the browser blocks it. The site then works the same and
 // only forgets the choice.
 function read(key: string): string | null {

@@ -162,6 +162,8 @@ describe('the terminal', () => {
     window.dispatchEvent(new Event('pageshow'));
     expect(document.documentElement).toHaveAttribute('data-theme', 'dark');
 
+    // It asks for the language that it is about to start in.
+    screen.getByRole('button', { name: '9 Español' }).click();
     await act(() => import('./terminal/main'));
     expect(screen.getByRole('log')).toHaveTextContent('Líder técnico');
     expect(location.search).toBe('?lang=es');
@@ -175,6 +177,26 @@ describe('the terminal', () => {
     open('/en/index.html');
     expect(meta()).not.toBeInTheDocument();
     expect(document.querySelector('[translate]')).not.toBeInTheDocument();
+  });
+
+  it('goes on from what was scrolled and pressed before it worked', async () => {
+    const scrollTo = vi.spyOn(Element.prototype, 'scrollTo');
+    open('/index.html');
+    runScript();
+    screen.getByRole('main').scrollTop = 120;
+    const press = (...names: string[]) => {
+      for (const name of names) screen.getByRole('button', { name }).click();
+    };
+    press('9 Español', '9 Español');
+    press('4 Projects', '0 Contact', '4 Projects');
+    expect(screen.getByRole('log')).not.toHaveTextContent('MerchantFlow');
+
+    await act(() => import('./terminal/main'));
+    expect(scrollTo).toHaveBeenCalledWith({ top: 120, behavior: 'instant' });
+    expect(screen.getByRole('log')).toHaveTextContent('Continuamos en español');
+    expect(screen.getByRole('log')).toHaveTextContent('4 proyectos');
+    const last = screen.getAllByRole('button', { name: /^404/ }).at(-1);
+    expect(last).toHaveAttribute('aria-expanded', 'true');
   });
 
   it('sends the visitor to the page if it breaks', async () => {

@@ -53,7 +53,12 @@ body {
 
 :root[lang='es'] .prerendered {
   visibility: hidden;
-  animation: reveal 0s 2s forwards;
+  animation: reveal 0s 5s forwards;
+}
+
+/* The name is the same in both. */
+:root[lang='es'] .prerendered > header {
+  visibility: visible;
 }
 
 @keyframes reveal {

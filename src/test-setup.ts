@@ -4,6 +4,7 @@ import { afterEach, vi } from 'vitest';
 
 // jsdom does not lay anything out, so it has nowhere to scroll.
 Element.prototype.scrollIntoView = vi.fn();
+Element.prototype.scrollTo = vi.fn();
 
 afterEach(() => {
   cleanup();
