@@ -8,6 +8,7 @@ Element.prototype.scrollIntoView = vi.fn();
 afterEach(() => {
   cleanup();
   vi.unstubAllGlobals();
+  vi.unstubAllEnvs();
   localStorage.clear();
   delete document.documentElement.dataset['theme'];
 });

@@ -135,6 +135,12 @@ describe('the buttons of the page', () => {
 });
 
 describe('the terminal', () => {
+  // Each test is a first visit, and its script runs again.
+  beforeEach(() => {
+    vi.resetModules();
+    history.replaceState(null, '', '/');
+  });
+
   /** Runs the script of the HTML, which setting `innerHTML` does not. */
   function runScript() {
     const script = document.createElement('script');
@@ -159,6 +165,44 @@ describe('the terminal', () => {
     await act(() => import('./terminal/main'));
     expect(screen.getByRole('log')).toHaveTextContent('Líder técnico');
     expect(location.search).toBe('?lang=es');
+  });
+
+  it('is not for the browser to translate, and the page is', () => {
+    const meta = () => document.querySelector('meta[content="notranslate"]');
+    open('/index.html');
+    expect(document.getElementById('root')).toHaveAttribute('translate', 'no');
+    expect(meta()).toBeInTheDocument();
+    open('/en/index.html');
+    expect(meta()).not.toBeInTheDocument();
+    expect(document.querySelector('[translate]')).not.toBeInTheDocument();
+  });
+
+  it('sends the visitor to the page if it breaks', async () => {
+    const replace = vi.fn();
+    vi.stubGlobal('location', { ...location, search: '', replace });
+    vi.stubGlobal('reportError', vi.fn());
+    vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', false);
+    vi.stubEnv('DEV', false);
+    open('/index.html');
+    await import('./terminal/main');
+    await vi.waitFor(() =>
+      expect(document.querySelector('.prerendered')).not.toBeInTheDocument(),
+    );
+
+    // What a translator does to every text.
+    const walker = document.createTreeWalker(
+      document.body,
+      NodeFilter.SHOW_TEXT,
+    );
+    const texts: Node[] = [];
+    while (walker.nextNode()) texts.push(walker.currentNode);
+    for (const text of texts) {
+      const font = document.createElement('font');
+      font.textContent = text.textContent;
+      text.parentNode?.replaceChild(font, text);
+    }
+    screen.getByRole('button', { name: /^9/ }).click();
+    await vi.waitFor(() => expect(replace).toHaveBeenCalledWith('./es/'));
   });
 
   it('comes with its first screen, and with links that need no script', () => {

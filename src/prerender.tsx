@@ -71,7 +71,9 @@ function renderTerminal(): HtmlDocument {
             </p>
           ))}
         </noscript>
-        <div id="root">
+        {/* The browser is not to translate it: it would replace the texts that
+            React has to find later. And it is already in two languages. */}
+        <div id="root" translate="no">
           {/* Until the script replaces it: see main.tsx. */}
           <div className="prerendered">
             <Terminal initialLang={lang} />
@@ -135,7 +137,7 @@ function Head({ lang, title, path, description, script, fonts }: HeadProps) {
       <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
       <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
       <link rel="canonical" href={url} />
-      {path &&
+      {path ? (
         LANGS.map((each) => (
           <link
             key={each}
@@ -143,7 +145,11 @@ function Head({ lang, title, path, description, script, fonts }: HeadProps) {
             hrefLang={each}
             href={SITE_URL + pagePath(each)}
           />
-        ))}
+        ))
+      ) : (
+        // Nor to offer it: see `translate`, in the terminal.
+        <meta name="google" content="notranslate" />
+      )}
       <meta property="og:type" content="profile" />
       <meta property="og:title" content={title} />
       <meta property="og:description" content={description} />
