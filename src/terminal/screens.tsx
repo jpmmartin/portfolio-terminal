@@ -35,7 +35,9 @@ export const screens: Readonly<
 function About({ lang }: ScreenProps) {
   return (
     <>
-      <p>{profile.intro[lang]}</p>
+      <p>
+        <Rich text={profile.intro[lang]} />
+      </p>
       <p>
         <Rich text={profile.career[lang]} />
       </p>
