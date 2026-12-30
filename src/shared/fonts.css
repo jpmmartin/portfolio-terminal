@@ -1,0 +1,68 @@
+/* Only the characters of English and Spanish, served with the site. A browser
+   downloads just the ones that the page it is showing uses. */
+@font-face {
+  font-family: 'Barlow Semi Condensed';
+  font-weight: 400;
+  font-display: swap;
+  src: url('@fontsource/barlow-semi-condensed/files/barlow-semi-condensed-latin-400-normal.woff2')
+    format('woff2');
+}
+
+@font-face {
+  font-family: 'Barlow Semi Condensed';
+  font-weight: 600;
+  font-display: swap;
+  src: url('@fontsource/barlow-semi-condensed/files/barlow-semi-condensed-latin-600-normal.woff2')
+    format('woff2');
+}
+
+@font-face {
+  font-family: 'Barlow Semi Condensed';
+  font-weight: 700;
+  font-display: swap;
+  src: url('@fontsource/barlow-semi-condensed/files/barlow-semi-condensed-latin-700-normal.woff2')
+    format('woff2');
+}
+
+@font-face {
+  font-family: 'Barlow';
+  font-weight: 400;
+  font-display: swap;
+  src: url('@fontsource/barlow/files/barlow-latin-400-normal.woff2')
+    format('woff2');
+}
+
+@font-face {
+  font-family: 'Barlow';
+  font-weight: 600;
+  font-display: swap;
+  src: url('@fontsource/barlow/files/barlow-latin-600-normal.woff2')
+    format('woff2');
+}
+
+@font-face {
+  font-family: 'Overpass Mono';
+  font-weight: 300 700;
+  font-display: swap;
+  src: url('@fontsource-variable/overpass-mono/files/overpass-mono-latin-wght-normal.woff2')
+    format('woff2');
+}
+
+/* What the headings show until their font arrives, or if it never does: one that
+   is already in the device, as narrow as theirs, so that the text does not jump. */
+@font-face {
+  font-family: 'Barlow stand-in';
+  font-weight: 400;
+  src:
+    local('Roboto'), local('Arial'), local('ArialMT'), local('Liberation Sans');
+  size-adjust: 84%;
+}
+
+@font-face {
+  font-family: 'Barlow stand-in';
+  font-weight: 600 700;
+  src:
+    local('Roboto Bold'), local('Roboto-Bold'), local('Arial Bold'),
+    local('Arial-BoldMT'), local('Liberation Sans Bold');
+  size-adjust: 82%;
+}

@@ -1,0 +1,187 @@
+import { act, screen, within } from '@testing-library/react';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { experience } from './content/experience';
+import { formatPeriod, inLang } from './content/format';
+import { contact, education, leadership, profile } from './content/profile';
+import { pluginsNote, projects } from './content/projects';
+import { CONTACT_FILE, SITE_URL } from './content/site';
+import { skills } from './content/skills';
+import { LANGS } from './content/types';
+import { ui } from './content/ui';
+import { contactCard, renderDocument } from './prerender';
+import { texts } from './test-texts';
+
+/** Puts one of the HTML files in the document, as a browser would. */
+function open(path: string) {
+  const { lang, head, body } = renderDocument(path);
+  document.documentElement.lang = lang;
+  document.head.innerHTML = head;
+  document.body.innerHTML = body;
+}
+
+const canonical = () => document.querySelector('link[rel="canonical"]');
+const hrefs = () =>
+  screen.getAllByRole('link').map((link) => link.getAttribute('href'));
+
+describe.each(LANGS)('the page in %s', (lang) => {
+  const other = lang === 'en' ? 'es' : 'en';
+
+  beforeEach(() => {
+    open(`/${lang}/index.html`);
+  });
+
+  it('says which language it is in, and where the other one is', () => {
+    expect(document.documentElement).toHaveAttribute('lang', lang);
+    expect(canonical()).toHaveAttribute('href', `${SITE_URL}${lang}/`);
+    expect(document.title).toContain('Juan Pablo Moreno Martín');
+    expect(document.title).toContain(ui.resume[lang]);
+    expect(hrefs()).toContain(`../${other}/`);
+    expect(hrefs()).toContain(`../?lang=${lang}`);
+    expect(document.querySelector('meta[property="og:image"]')).toHaveAttribute(
+      'content',
+      `${SITE_URL}${lang === 'en' ? 'og.png' : 'og-es.png'}`,
+    );
+  });
+
+  it('says on the cover which roles are sought and how to make contact', () => {
+    // On paper there is no other place for it: the footer is not printed.
+    const cover = screen.getByRole('banner');
+    expect(cover).toHaveTextContent(profile.availability[lang]);
+    for (const { label } of [contact.phone, contact.linkedin, contact.github]) {
+      expect(cover).toHaveTextContent(label);
+    }
+    expect(cover).toHaveTextContent(contact.email);
+  });
+
+  it('has everything there is in the content', () => {
+    /** All the texts of some content, in the place where they are read. */
+    const has = (place: Element | null, content: unknown) => {
+      for (const text of texts(content)) {
+        expect(place).toHaveTextContent(text[lang].replaceAll('**', ''));
+      }
+    };
+    const itemOf = (name: string) =>
+      screen.getByRole('heading', { name }).closest('li');
+
+    // `focus` sums up in the terminal what the page tells job by job.
+    const about = { ...profile, focus: [] };
+    has(document.body, [about, leadership, education, pluginsNote, skills]);
+    expect(document.body).toHaveTextContent(education.years);
+    for (const { company, stack, url, location, ...job } of experience) {
+      has(itemOf(company), job);
+      for (const each of [...stack, formatPeriod(job, lang)]) {
+        expect(itemOf(company)).toHaveTextContent(each);
+      }
+      if (location) expect(itemOf(company)).toHaveTextContent(location);
+      if (url) expect(hrefs()).toContain(url);
+    }
+    for (const { name, stack, repo, ...project } of projects) {
+      has(itemOf(name), project);
+      for (const each of stack) expect(itemOf(name)).toHaveTextContent(each);
+      expect(hrefs()).toContain(repo);
+    }
+    for (const skill of skills.flatMap((group) => group.skills)) {
+      expect(document.body).toHaveTextContent(inLang(skill, lang));
+    }
+  });
+
+  it('gives every way to make contact', () => {
+    const footer = within(screen.getByRole('contentinfo'));
+    const channels = [contact.phone, contact.linkedin, contact.github];
+    for (const { label, href } of channels) {
+      expect(footer.getByRole('link', { name: label })).toHaveAttribute(
+        'href',
+        href,
+      );
+    }
+    expect(footer.getByRole('link', { name: contact.email })).toHaveAttribute(
+      'href',
+      `mailto:${contact.email}`,
+    );
+    expect(
+      footer.getByRole('link', { name: ui.saveContact[lang] }),
+    ).toHaveAttribute('href', `../${CONTACT_FILE}`);
+  });
+
+  it('has one main heading, and no level is skipped', () => {
+    const levels = screen
+      .getAllByRole('heading')
+      .map((heading) => Number(heading.tagName.slice(1)));
+    expect(levels.filter((level) => level === 1)).toHaveLength(1);
+    levels.reduce((previous, level) => {
+      expect(level).toBeLessThanOrEqual(previous + 1);
+      return level;
+    }, 0);
+  });
+});
+
+describe('the buttons of the page', () => {
+  it('appear with the script, and change the theme and print', async () => {
+    open('/en/index.html');
+    const print = vi.spyOn(window, 'print').mockReturnValue();
+    expect(screen.queryByRole('button')).not.toBeInTheDocument();
+    await import('./page/page');
+
+    const theme = screen.getByRole('button', { name: ui.switchTheme.en });
+    theme.click();
+    expect(document.documentElement).toHaveAttribute('data-theme', 'light');
+    expect(localStorage.getItem('theme')).toBe('light');
+    theme.click();
+    expect(document.documentElement).toHaveAttribute('data-theme', 'dark');
+
+    screen.getByRole('button', { name: ui.print.en }).click();
+    expect(print).toHaveBeenCalledOnce();
+  });
+});
+
+describe('the terminal', () => {
+  /** Runs the script of the HTML, which setting `innerHTML` does not. */
+  function runScript() {
+    const script = document.createElement('script');
+    script.text =
+      document.querySelector('script:not([type])')?.textContent ?? '';
+    document.head.append(script);
+  }
+
+  it('starts in the theme and the language of the last visit', async () => {
+    localStorage.setItem('theme', 'light');
+    localStorage.setItem('lang', 'es');
+    open('/index.html');
+    runScript();
+    expect(document.documentElement).toHaveAttribute('data-theme', 'light');
+    expect(document.documentElement).toHaveAttribute('lang', 'es');
+
+    // The browser goes back to it as it was, and the theme has changed since.
+    localStorage.setItem('theme', 'dark');
+    window.dispatchEvent(new Event('pageshow'));
+    expect(document.documentElement).toHaveAttribute('data-theme', 'dark');
+
+    await act(() => import('./terminal/main'));
+    expect(screen.getByRole('log')).toHaveTextContent('Líder técnico');
+    expect(location.search).toBe('?lang=es');
+  });
+
+  it('comes with its first screen, and with links that need no script', () => {
+    open('/index.html');
+    expect(canonical()).toHaveAttribute('href', SITE_URL);
+    expect(document.body).toHaveTextContent('Zonitel');
+    // The tests run with JavaScript, so <noscript> is only text here.
+    const without = document.querySelector('noscript')?.textContent;
+    for (const lang of LANGS) {
+      expect(without).toContain(ui.needsScript[lang]);
+      expect(without).toContain(`href="./${lang}/"`);
+    }
+  });
+});
+
+describe('the contact card', () => {
+  it('has the phone and the email that the site shows', () => {
+    const lines = contactCard.source.split('\r\n');
+    expect(lines.at(0)).toBe('BEGIN:VCARD');
+    expect(lines).toContain('N:Moreno Martín;Juan Pablo;;;');
+    expect(lines).toContain(`EMAIL:${contact.email}`);
+    expect(contact.phone.label.replace(/[^+\d]/g, '')).toBe(
+      lines.find((line) => line.startsWith('TEL:'))?.slice(4),
+    );
+  });
+});

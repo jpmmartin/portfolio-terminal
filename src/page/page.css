@@ -1,0 +1,1115 @@
+@import '../shared/base.css';
+
+:root {
+  --page: var(--teal);
+  --ink: #fff;
+  --soft: #bcd7df;
+  --line: #42707f;
+  /* It changes color each time it crosses a border. */
+  --cord: var(--amber);
+  --cord-width: 5px;
+
+  /* On a phone the name takes the whole width. See .name. */
+  --margin: 16px;
+  --name: min(75.5px, calc((100cqw - 2 * var(--margin)) / 10.17));
+  --edge: calc(var(--margin) + 7.576 * var(--name));
+
+  /* The cord, and the text next to it. */
+  --cord-at: 20px;
+  --start: 46px;
+  --end: 20px;
+}
+
+:root[data-theme='light'] {
+  --page: #fff;
+  --ink: var(--teal);
+  --soft: #365a6a;
+  --line: #9dbac5;
+  --cord: var(--teal);
+}
+
+body {
+  container-type: inline-size;
+  background: var(--page);
+  color: var(--soft);
+  font:
+    17px/1.55 Barlow,
+    system-ui,
+    sans-serif;
+}
+
+h2,
+h3,
+dt {
+  color: var(--ink);
+  font-family: var(--heading);
+}
+
+h2 {
+  font-size: 36px;
+  line-height: 1.1;
+}
+
+strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* ---------- Cover ---------- */
+
+.top {
+  background: linear-gradient(
+    90deg,
+    var(--page) var(--edge),
+    var(--amber) var(--edge)
+  );
+}
+
+.top .name {
+  padding-block: 8px 14px;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  height: 48px;
+  padding-left: calc(var(--margin) - 8px);
+  color: var(--ink);
+  font: 600 16.5px/1 var(--heading);
+}
+
+nav :is(a, button) {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: 8px;
+  text-decoration: none;
+}
+
+nav [hidden] {
+  display: none;
+}
+
+.to-terminal {
+  margin-right: auto;
+}
+
+/* They go on the amber side, over the surname. */
+.buttons {
+  display: flex;
+  justify-content: center;
+  width: calc(100cqw - var(--edge));
+  color: var(--teal);
+}
+
+.buttons > * {
+  justify-content: center;
+  width: 44px;
+}
+
+.buttons span {
+  display: none;
+}
+
+.to-terminal .icon {
+  color: var(--cord);
+}
+
+nav :is(a, button):hover,
+.to-telephone:hover > span:last-child {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+}
+
+.intro {
+  padding: 16px var(--margin) 24px;
+}
+
+.intro > p + p {
+  margin-top: 10px;
+}
+
+.role {
+  color: var(--ink);
+  font: 600 clamp(20px, 5.6cqw, 27px) / 1.25 var(--heading);
+}
+
+.intro > .tagline {
+  margin-top: 3px;
+  font: 20px/1.35 var(--heading);
+  text-wrap: balance;
+}
+
+.intro ul {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 24px;
+  margin-top: 8px;
+  font: 600 18px/1.3 var(--heading);
+}
+
+.intro li a,
+.contact a {
+  display: inline-flex;
+  gap: 9px;
+  align-items: center;
+  min-height: 44px;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.intro .icon {
+  color: var(--cord);
+}
+
+.intro li span {
+  border-bottom: 1.5px dashed var(--soft);
+}
+
+.intro a:hover span {
+  border-bottom: 1.5px solid;
+}
+
+.on-paper {
+  display: none;
+}
+
+/* ---------- Drawings ---------- */
+
+.handset,
+.people {
+  fill: none;
+  stroke: var(--teal);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.handset .filled,
+.people {
+  fill: #fff;
+}
+
+.handset {
+  position: relative;
+  height: 112px;
+  background: var(--amber);
+}
+
+.handset svg {
+  position: absolute;
+  top: 8px;
+  right: 14px;
+  width: 250px;
+  stroke-width: 5;
+}
+
+.handset .when-wide {
+  display: none;
+}
+
+/* The cord goes from the last loop to the edge of the page, and down. */
+.handset::before {
+  position: absolute;
+  top: 89.5px;
+  right: 263px;
+  bottom: 0;
+  left: calc(var(--cord-at) - var(--cord-width) / 2);
+  border: solid var(--teal);
+  border-width: var(--cord-width) 0 0 var(--cord-width);
+  border-top-left-radius: 24px;
+  content: '';
+}
+
+.people {
+  position: absolute;
+  top: 34px;
+  right: var(--end);
+  width: min(100px, 25cqw);
+  stroke: var(--page);
+  stroke-width: 9;
+}
+
+[data-theme='light'] .people {
+  stroke: var(--teal);
+}
+
+/* ---------- Sections ---------- */
+
+.band {
+  position: relative;
+  padding: 44px var(--end) 8px var(--start);
+  background: var(--page);
+  color: var(--soft);
+}
+
+.band::before {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--cord-at) - var(--cord-width) / 2);
+  width: var(--cord-width);
+  background: var(--cord);
+  content: '';
+}
+
+.amber {
+  --page: var(--amber);
+  --ink: var(--teal);
+  --soft: var(--teal);
+  --line: var(--teal);
+  --cord: var(--teal);
+
+  padding-block: 44px 48px;
+}
+
+/* The last one before another color. */
+.band:has(+ .amber),
+.band:last-child {
+  padding-bottom: 52px;
+}
+
+.lead {
+  max-width: 34em;
+  margin-top: 8px;
+  font: 20px/1.4 var(--heading);
+}
+
+/* ---------- Experience ---------- */
+
+.jobs > li {
+  margin-top: 40px;
+}
+
+/* A date, joined to the cord. */
+.when {
+  position: relative;
+  display: inline-block;
+  margin-bottom: 12px;
+  padding: 6px 11px 7px;
+  border: 2px solid var(--ink);
+  border-radius: 9px;
+  color: var(--ink);
+  font: 600 16px/1.1 var(--heading);
+}
+
+.when::before {
+  position: absolute;
+  top: 50%;
+  right: calc(100% + 2px);
+  width: calc(var(--start) - var(--cord-at) + var(--branch, 0px));
+  height: var(--cord-width);
+  background: var(--cord);
+  transform: translateY(-50%);
+  content: '';
+}
+
+.now {
+  background: var(--ink);
+  color: var(--page);
+}
+
+h3 {
+  font-size: 26px;
+  line-height: 1.15;
+}
+
+/* One by one: Safari before 26 does not take a thickness in `text-decoration`. */
+h3 a {
+  text-decoration-color: var(--soft);
+  text-decoration-style: dashed;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 6px;
+}
+
+h3 a:hover,
+.lead a:hover,
+.source a:hover {
+  text-decoration-color: currentColor;
+  text-decoration-style: solid;
+  text-decoration-thickness: 2px;
+}
+
+.position {
+  margin: 3px 0 8px;
+  font: 18px/1.35 var(--heading);
+}
+
+/* Side work: on a longer branch, and smaller. */
+.contract {
+  --branch: 22px;
+
+  margin-left: var(--branch);
+}
+
+.contract h3 {
+  font-size: 22px;
+}
+
+.figures {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, max-content));
+  gap: 12px min(36px, 8cqw);
+  margin-block: 14px;
+  font-family: var(--heading);
+}
+
+.figures div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+}
+
+.figures dt {
+  color: var(--soft);
+  font-size: 16px;
+  line-height: 1.2;
+}
+
+.figures dd {
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 30px;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.highlights li {
+  position: relative;
+  margin-top: 6px;
+  padding-left: 20px;
+}
+
+.highlights li::before {
+  position: absolute;
+  top: 0.68em;
+  left: 0;
+  width: 10px;
+  height: 2px;
+  background: var(--soft);
+  content: '';
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 14px;
+}
+
+.chips li {
+  padding: 5px 9px 6px;
+  border: 1.5px solid var(--line);
+  border-radius: 8px;
+  color: var(--ink);
+  font: 16px/1 var(--heading);
+}
+
+/* ---------- Leadership, skills and education ---------- */
+
+.band > dl {
+  display: grid;
+  gap: 18px;
+  margin-top: 22px;
+}
+
+.band > dl dt {
+  margin-bottom: 4px;
+  font-weight: 600;
+  font-size: 20px;
+  line-height: 1.3;
+}
+
+dd {
+  margin: 0;
+}
+
+dd .chips {
+  margin-top: 4px;
+}
+
+/* ---------- Projects ---------- */
+
+.lead a,
+.source a {
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+}
+
+.cards {
+  display: grid;
+  gap: 18px;
+  margin-top: 26px;
+}
+
+@media screen {
+  .cards + .lead {
+    margin-top: 24px;
+  }
+}
+
+/* A payment card, with the name on its stripe. */
+.cards > li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 72px 16px 14px;
+  border: 5px solid var(--teal);
+  border-radius: 20px;
+  background: #fff;
+}
+
+.cards h3 {
+  position: absolute;
+  top: 18px;
+  right: 0;
+  left: 0;
+  padding: 7px 16px 9px;
+  background: var(--teal);
+  color: #fff;
+  font-size: clamp(18px, 5.6cqw, 24px);
+}
+
+.cards .highlights {
+  margin-top: 6px;
+}
+
+.cards .chips {
+  margin-top: auto;
+}
+
+.small-print {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 20px;
+  align-items: baseline;
+  justify-content: space-between;
+  font: 16px/1.35 var(--heading);
+}
+
+.small-print a {
+  font-weight: 600;
+  font-size: 18px;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+}
+
+/* The whole card can be pressed. */
+.small-print a::after {
+  position: absolute;
+  inset: 0;
+  content: '';
+}
+
+.cards > li:hover {
+  background: #fff7e2;
+}
+
+/* ---------- Contact ---------- */
+
+.contact {
+  margin-top: 14px;
+  font: 600 clamp(16px, 5cqw, 22px) / 1.3 var(--heading);
+}
+
+.contact a:hover span {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+}
+
+.to-telephone {
+  --telephone: 168px;
+
+  position: relative;
+  display: grid;
+  gap: 10px;
+  justify-items: center;
+  width: var(--telephone);
+  margin: 18px 0 0 auto;
+  color: var(--teal);
+  font: 600 18px/1.2 var(--heading);
+  text-decoration: none;
+}
+
+/* Here the cord comes down, turns and ends in the telephone. It starts above
+   the footer, which hides the rest. */
+footer {
+  overflow: hidden;
+}
+
+footer.band::before {
+  display: none;
+}
+
+.to-telephone::before {
+  position: absolute;
+  right: 100%;
+  bottom: 70px;
+  width: calc(
+    100cqw - var(--end) - var(--telephone) - var(--cord-at) +
+      var(--cord-width) / 2
+  );
+  height: 2000px;
+  border: solid var(--cord);
+  border-width: 0 0 var(--cord-width) var(--cord-width);
+  border-bottom-left-radius: 36px;
+  content: '';
+  pointer-events: none;
+}
+
+.source {
+  margin-top: 18px;
+}
+
+.telephone {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7px;
+  width: 100%;
+  padding: 13px;
+  border: 6px solid var(--teal);
+  border-radius: 26px;
+  background: #fff;
+}
+
+.telephone > svg {
+  grid-column: 1 / -1;
+  width: 100%;
+  padding: 7px 9px;
+  border-radius: 8px;
+  background: var(--teal);
+  stroke: var(--amber);
+  stroke-linecap: round;
+  stroke-width: 0.85;
+}
+
+.telephone > span {
+  display: grid;
+  place-items: center;
+  height: 33px;
+  border-radius: 8px;
+  background: var(--amber);
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 1;
+}
+
+/* ---------- With room on the amber side for the three options ---------- */
+
+@media (min-width: 640px) {
+  /* The rest start where the surname does. */
+  .to-terminal {
+    width: calc(var(--edge) - var(--margin) + 11px);
+    margin: 0;
+  }
+
+  .to-terminal ~ * {
+    color: var(--teal);
+  }
+
+  .buttons {
+    width: auto;
+  }
+
+  .figures {
+    grid-template-columns: repeat(4, max-content);
+  }
+}
+
+/* ---------- With room for a drawing next to the text ---------- */
+
+@media (min-width: 1024px) {
+  :root {
+    --margin: calc((100cqw - 768px) / 2);
+    --name: 75.5px;
+    --cord-width: 6px;
+    --cord-at: calc(var(--margin) - 38px);
+    --start: var(--margin);
+    --end: var(--margin);
+  }
+
+  body {
+    font-size: 18px;
+  }
+
+  h2 {
+    font-size: 42px;
+  }
+
+  header {
+    position: relative;
+    background: linear-gradient(
+      90deg,
+      var(--page) var(--edge),
+      var(--amber) var(--edge)
+    );
+  }
+
+  .top {
+    background: none;
+  }
+
+  .top .name {
+    padding-block: 28px 24px;
+  }
+
+  nav {
+    height: auto;
+    padding-top: 14px;
+    font-size: 18px;
+  }
+
+  .buttons > * {
+    width: auto;
+  }
+
+  .buttons span {
+    display: revert;
+  }
+
+  .buttons svg {
+    display: none;
+  }
+
+  .intro {
+    width: calc(var(--edge) - 28px);
+    padding: 0 0 100px var(--margin);
+  }
+
+  .intro > .tagline {
+    font-size: 22px;
+  }
+
+  .intro > p + p {
+    margin-top: 14px;
+  }
+
+  .handset {
+    position: absolute;
+    inset: 0;
+    height: auto;
+    background: none;
+    pointer-events: none;
+
+    --gap: clamp(12px, (100cqw - var(--edge) - 300px) / 2, 110px);
+  }
+
+  .handset .when-narrow {
+    display: none;
+  }
+
+  .handset .when-wide {
+    top: auto;
+    right: auto;
+    bottom: 36px;
+    left: calc(var(--edge) + var(--gap));
+    display: block;
+    width: 300px;
+    stroke-width: 6;
+  }
+
+  /* Its two halves: on the dark side and on the amber one. */
+  .handset::before,
+  .handset::after {
+    position: absolute;
+    top: auto;
+    bottom: 0;
+    height: 42px;
+    border-top: 6px solid var(--teal);
+    content: '';
+  }
+
+  .handset::before {
+    right: calc(100cqw - var(--edge));
+    border-color: var(--cord);
+    border-top-left-radius: 36px;
+  }
+
+  .handset::after {
+    left: var(--edge);
+    width: var(--gap);
+  }
+
+  .band {
+    padding-block: 60px 8px;
+  }
+
+  .amber {
+    padding-block: 60px 64px;
+  }
+
+  .band:has(+ .amber),
+  .band:last-child {
+    padding-bottom: 72px;
+  }
+
+  .lead {
+    font-size: 21px;
+  }
+
+  .jobs > li {
+    max-width: 700px;
+    margin-top: 48px;
+  }
+
+  .contract {
+    --branch: 38px;
+  }
+
+  h3 {
+    font-size: 28px;
+  }
+
+  .people {
+    top: 34px;
+    width: 128px;
+  }
+
+  .band > dl > div {
+    display: grid;
+    grid-template-columns: 212px 1fr;
+    align-items: baseline;
+  }
+
+  dd strong {
+    white-space: nowrap;
+  }
+
+  .cards {
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+
+  .cards > li {
+    padding: 84px 22px 18px;
+    border-width: 6px;
+    border-radius: 24px;
+  }
+
+  .cards h3 {
+    top: 24px;
+    padding: 9px 22px 12px;
+  }
+
+  /* The two about payments, which have more to say. */
+  .cards > li:nth-child(-n + 2) {
+    grid-column: 1 / -1;
+  }
+
+  .cards > li:nth-child(-n + 2) .highlights {
+    display: grid;
+    grid-auto-columns: 1fr;
+    grid-auto-flow: column;
+    gap: 22px;
+  }
+
+  .to-telephone {
+    --telephone: 190px;
+
+    margin-top: -150px;
+  }
+
+  .to-telephone::before {
+    bottom: 74px;
+  }
+}
+
+/* ---------- With the colors of the system ---------- */
+
+@media (forced-colors: active) {
+  :root,
+  :root[data-theme],
+  .amber {
+    --cord: CanvasText;
+  }
+
+  /* The dashes are a background, and those are taken away. */
+  .highlights li::before {
+    background: CanvasText;
+  }
+
+  /* The drawings keep their colors, which may not be seen on the new ones. */
+  .handset {
+    stroke: CanvasText;
+  }
+
+  :root .people {
+    fill: CanvasText;
+    stroke: Canvas;
+  }
+}
+
+/* ---------- On paper: a résumé ---------- */
+
+@media print {
+  :root,
+  :root[data-theme],
+  .amber {
+    --page: #fff;
+    --ink: #000;
+    --soft: #222;
+    --start: 0px;
+    --end: 0px;
+
+    color-scheme: light;
+  }
+
+  body {
+    font-size: 9.3pt;
+    line-height: 1.33;
+  }
+
+  /* The leadership section is left out so that it fits on two sheets. */
+  nav,
+  .handset,
+  [aria-labelledby='leadership'],
+  footer,
+  .band::before,
+  .when::before,
+  .on-screen,
+  .intro .icon,
+  .sr-only {
+    display: none;
+  }
+
+  header,
+  .top {
+    background: none;
+  }
+
+  .top .name {
+    padding: 0;
+  }
+
+  .intro {
+    width: auto;
+    padding: 0;
+  }
+
+  .role {
+    font-size: 13pt;
+  }
+
+  .intro > .tagline,
+  .lead {
+    font-size: 11pt;
+    line-height: 1.3;
+  }
+
+  .intro > p + p {
+    margin-top: 2pt;
+  }
+
+  .intro ul {
+    gap: 0 11pt;
+    margin-top: 2pt;
+    font-size: 10pt;
+  }
+
+  .intro li a {
+    display: inline;
+  }
+
+  .intro li span {
+    border: 0;
+  }
+
+  .on-paper {
+    display: inline;
+  }
+
+  .band {
+    padding: 8pt 0 0 !important;
+  }
+
+  h2 {
+    border-bottom: 0.75pt solid #000;
+    font-size: 13pt;
+  }
+
+  .lead {
+    max-width: none;
+    margin-top: 3pt;
+  }
+
+  .jobs > li {
+    max-width: none;
+    margin: 5pt 0 0;
+    /* Painted one after another, so that the text of the PDF is in order. */
+    isolation: isolate;
+  }
+
+  h3,
+  .contract h3 {
+    font-size: 11.5pt;
+  }
+
+  h3 a,
+  .lead a {
+    text-decoration: none;
+  }
+
+  /* Company and role on one line, with the date at its end. */
+  .jobs h3,
+  .position {
+    display: inline;
+  }
+
+  .jobs h3::after {
+    font-weight: 400;
+    white-space: pre;
+    content: ' · ';
+  }
+
+  .when {
+    position: static;
+    float: right;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: #000;
+    font-size: 10pt;
+  }
+
+  /* So that the date and the company are not read as one word. */
+  .when::after {
+    white-space: pre;
+    content: ' ';
+  }
+
+  .position {
+    margin: 0;
+    font-size: 10pt;
+    line-height: 1.25;
+  }
+
+  .figures {
+    display: flex;
+    gap: 0 14pt;
+    margin-block: 1pt;
+  }
+
+  .figures div {
+    flex-direction: row-reverse;
+    gap: 3pt;
+    align-items: baseline;
+  }
+
+  .figures dt {
+    font-size: 10pt;
+  }
+
+  .figures dd {
+    font-size: 10.5pt;
+  }
+
+  .highlights li {
+    margin-top: 0.5pt;
+    padding-left: 10pt;
+  }
+
+  .highlights li::before {
+    top: 0.62em;
+    width: 5pt;
+    height: 0.75pt;
+    background: none;
+    border-top: 0.75pt solid #000;
+  }
+
+  /* The chips turn into a list with commas. */
+  .chips {
+    gap: 0 3pt;
+    margin-top: 0.5pt !important;
+  }
+
+  .chips li {
+    padding: 0;
+    border: 0;
+    font-size: 9.4pt;
+    line-height: 1.3;
+  }
+
+  .chips li:not(:last-child)::after {
+    content: ',';
+  }
+
+  .band > dl {
+    gap: 2pt;
+    margin-top: 3pt;
+  }
+
+  .band > dl > div {
+    display: grid;
+    grid-template-columns: 49mm 1fr;
+    align-items: baseline;
+  }
+
+  .band > dl dt {
+    margin: 0;
+    font-size: 10pt;
+    line-height: 1.25;
+  }
+
+  .cards {
+    display: block;
+    margin: 0;
+  }
+
+  .cards > li {
+    display: block;
+    margin-top: 4pt;
+    padding: 0;
+    border: 0;
+  }
+
+  .cards h3 {
+    position: static;
+    padding: 0;
+    background: none;
+    color: #000;
+    font-size: 11.5pt;
+  }
+
+  .cards .highlights {
+    display: block !important;
+    margin: 0;
+  }
+
+  .cards > li > :is(.chips, .small-print) {
+    display: inline-flex;
+    margin-right: 8pt;
+  }
+
+  .small-print {
+    gap: 0 10pt;
+    font-size: 9.4pt;
+    line-height: 1.3;
+  }
+
+  /* Its address instead of its words. */
+  .small-print a {
+    font-size: 0;
+    text-decoration: none;
+  }
+
+  .small-print a::after {
+    position: static;
+    font-weight: 400;
+    font-size: 9.4pt;
+    content: attr(href);
+  }
+
+  li,
+  .band > dl > div {
+    break-inside: avoid;
+  }
+
+  h2,
+  .lead {
+    break-after: avoid;
+  }
+}
