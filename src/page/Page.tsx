@@ -160,6 +160,12 @@ function Cover({ lang }: { lang: Lang }) {
         </nav>
         <Name />
       </div>
+      {/* Always there, so that a screen reader reads what appears in it. */}
+      <div role="status">
+        <p id="no-print" hidden>
+          {ui.noPrint[lang]}
+        </p>
+      </div>
       <div className="intro">
         <p className="role">
           <Rich text={profile.title[lang]} />

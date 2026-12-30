@@ -1,5 +1,5 @@
 import { act, screen, within } from '@testing-library/react';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { beforeEach, describe, expect, it, onTestFinished, vi } from 'vitest';
 import { experience } from './content/experience';
 import { formatPeriod, inLang } from './content/format';
 import { contact, education, leadership, profile } from './content/profile';
@@ -117,8 +117,12 @@ describe.each(LANGS)('the page in %s', (lang) => {
 
 describe('the buttons of the page', () => {
   it('appear with the script, and change the theme and print', async () => {
+    vi.useFakeTimers();
+    onTestFinished(() => void vi.useRealTimers());
     open('/en/index.html');
-    const print = vi.spyOn(window, 'print').mockReturnValue();
+    const print = vi.spyOn(window, 'print').mockImplementation(() => {
+      window.dispatchEvent(new Event('beforeprint'));
+    });
     expect(screen.queryByRole('button')).not.toBeInTheDocument();
     await import('./page/page');
 
@@ -129,8 +133,20 @@ describe('the buttons of the page', () => {
     theme.click();
     expect(document.documentElement).toHaveAttribute('data-theme', 'dark');
 
-    screen.getByRole('button', { name: ui.print.en }).click();
+    const button = screen.getByRole('button', { name: ui.print.en });
+    button.click();
     expect(print).toHaveBeenCalledOnce();
+    vi.advanceTimersByTime(2000);
+    expect(screen.getByText(ui.noPrint.en)).not.toBeVisible();
+
+    // The browser inside another app, which does nothing.
+    print.mockReturnValue();
+    button.click();
+    vi.advanceTimersByTime(2000);
+    expect(screen.getByText(ui.noPrint.en)).toBeVisible();
+    // It was only slow.
+    window.dispatchEvent(new Event('beforeprint'));
+    expect(screen.getByText(ui.noPrint.en)).not.toBeVisible();
   });
 });
 

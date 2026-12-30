@@ -80,6 +80,11 @@ export const ui = {
   openTerminal: { en: 'Open the terminal', es: 'Abrir la terminal' },
   switchTheme: { en: 'Light/dark', es: 'Claro/oscuro' },
   print: { en: 'Print or PDF', es: 'Imprimir o PDF' },
+  /** Said when nothing seems to happen, which is not certain. */
+  noPrint: {
+    en: 'If no print window opens, open this page in your browser to print it or save it as a PDF.',
+    es: 'Si no se abre la ventana de impresión, abra esta página en su navegador para imprimirla o guardarla en PDF.',
+  },
   sourceCode: {
     en: 'Source code for this site',
     es: 'Código fuente de este sitio',
