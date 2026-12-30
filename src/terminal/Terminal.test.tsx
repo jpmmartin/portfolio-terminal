@@ -262,6 +262,38 @@ describe('Dialing', () => {
     expect(asked()).toHaveLength(3);
   });
 
+  it('takes two quick keys one by one when no extension starts so', async () => {
+    await user.type(prompt(), '45');
+    expect(asked()).toEqual(['2 experience', '4 projects', '5 skills']);
+    await user.type(prompt(), '24');
+    expect(asked().at(-1)).toBe('2 experience');
+    await wait(700);
+    expect(asked().at(-1)).toBe('4 projects');
+
+    await user.type(prompt(), '20');
+    await wait(1200);
+    expect(prompt()).toHaveValue('20');
+    await wait(400);
+    expect(asked().at(-1)).toBe('2 experience');
+    await wait(1600);
+    expect(asked().at(-1)).toBe('0 contact');
+    await user.type(prompt(), '405');
+    expect(asked().slice(-2)).toEqual(['4 projects', '405']);
+    expect(prompt()).toHaveValue('');
+  });
+
+  it('leaves in the line what is not only keys', async () => {
+    await user.type(prompt(), '2 zonitel{Enter}');
+    expect(asked()).toEqual(['2 experience', '2 zonitel']);
+
+    await user.click(prompt());
+    await user.paste('1987');
+    await user.keyboard('5');
+    await wait(700);
+    expect(prompt()).toHaveValue('19875');
+    expect(asked()).toHaveLength(2);
+  });
+
   it('opens an extension from the pad, or typed slowly', async () => {
     const press = async (...names: string[]) => {
       for (const name of names) await user.click(button(name));
