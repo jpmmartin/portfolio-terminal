@@ -169,6 +169,9 @@ function Head({ lang, title, path, description, script, fonts }: HeadProps) {
       <meta property="og:description" content={description} />
       <meta property="og:url" content={url} />
       <meta property="og:image" content={SITE_URL + picture} />
+      {/* Without its size, Facebook leaves it out the first time. */}
+      <meta property="og:image:width" content="1200" />
+      <meta property="og:image:height" content="630" />
       <meta name="twitter:card" content="summary_large_image" />
       <script dangerouslySetInnerHTML={{ __html: script }} />
       <script
