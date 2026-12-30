@@ -14,20 +14,20 @@ It comes in two versions with the same content, each in English and Spanish:
 
 ## Using the terminal
 
-| Key | Command                     | In Spanish                | What it does                                 |
-| --- | --------------------------- | ------------------------- | -------------------------------------------- |
-| `1` | `about`                     | `perfil`                  | Who I am and what I do                       |
-| `2` | `experience`                | `experiencia`             | Where I’ve worked since 2017                 |
-| `3` | `leadership`                | `liderazgo`               | How I lead a team                            |
-| `4` | `projects`                  | `proyectos`               | My public code on GitHub                     |
-| `5` | `skills`                    | `habilidades`             | What I build with                            |
-| `6` | `education`                 | `educación`               | Degree and languages                         |
-| `7` | `resume`                    | `currículum`              | Opens the normal page                        |
-| `8` | `theme`, `theme light`      | `tema`, `tema claro`      | Light or dark                                |
-| `9` | `language`, `español`, `es` | `idioma`, `english`, `en` | Changes the language of everything on screen |
-| `*` | `menu`, `help`              | `menú`, `ayuda`           | The list of commands                         |
-| `0` | `contact`                   | `contacto`                | Email, phone, LinkedIn and GitHub            |
-| `#` | `clear`                     | `limpiar`                 | Clears the screen                            |
+| Key | Commands, in English and Spanish                       | What it does                                 |
+| --- | ------------------------------------------------------ | -------------------------------------------- |
+| `1` | `about`, `perfil`                                      | Who I am and what I do                       |
+| `2` | `experience`, `experiencia`                            | Where I’ve worked since 2017                 |
+| `3` | `leadership`, `liderazgo`                              | How I lead a team                            |
+| `4` | `projects`, `proyectos`                                | My public code on GitHub                     |
+| `5` | `skills`, `habilidades`                                | What I build with                            |
+| `6` | `education`, `educación`                               | Degree and languages                         |
+| `7` | `resume`, `currículum`                                 | Opens the normal page                        |
+| `8` | `theme`, `theme light`, `tema`, `tema claro`           | Light or dark                                |
+| `9` | `language`, `español`, `es`, `idioma`, `english`, `en` | Changes the language of everything on screen |
+| `*` | `menu`, `help`, `menú`, `ayuda`                        | The list of commands                         |
+| `0` | `contact`, `contacto`                                  | Email, phone, LinkedIn and GitHub            |
+| `#` | `clear`, `limpiar`                                     | Clears the screen                            |
 
 Jobs and projects have an extension, as in an office: `201` to `208` and `401` to `404`. Dialing it, or typing its name, such as `zonitel`, opens that one alone.
 
