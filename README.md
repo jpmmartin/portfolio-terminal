@@ -72,4 +72,4 @@ Every push to `main` is checked and published to GitHub Pages by [`deploy.yml`](
 
 The idea of a portfolio in a terminal comes from [terminal-portfolio](https://github.com/joselove2code/terminal-portfolio), by José Ignacio Cruz Moreira. None of its code is used here.
 
-The typefaces are [Barlow](https://github.com/jpt/barlow) and [Overpass Mono](https://github.com/RedHatOfficial/Overpass), both under the [SIL Open Font License](public/OFL.txt). The handset comes from [Feather](https://github.com/feathericons/feather) and the GitHub mark from [Octicons](https://github.com/primer/octicons), both under the MIT license.
+The typefaces are [Barlow](https://github.com/jpt/barlow) and [Overpass Mono](https://github.com/RedHatOfficial/Overpass), both under the [SIL Open Font License](public/OFL.txt). The handset comes from [Feather](https://github.com/feathericons/feather), its waves from [Lucide](https://github.com/lucide-icons/lucide) and the GitHub mark from [Octicons](https://github.com/primer/octicons), under [their own licenses](public/icons-licenses.txt).

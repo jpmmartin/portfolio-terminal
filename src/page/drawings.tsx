@@ -6,7 +6,7 @@ import { coil } from './coil';
 // The drawings of the cover of the GitHub profile: white, with a thick outline.
 // All of them are decorative, and hidden from screen readers.
 
-/** The waves over the handset, also from Feather. */
+/** The waves over the handset, from Lucide, which goes on from Feather. ISC. */
 const RINGING = 'M14.05 2a9 9 0 0 1 8 7.94M14.05 6A5 5 0 0 1 18 10';
 
 const WIDE = coil({
