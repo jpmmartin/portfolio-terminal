@@ -11,6 +11,10 @@ export const experience: readonly Job[] = [
       es: 'Líder técnico y desarrollador sénior',
     },
     start: '2020-11',
+    note: {
+      en: 'Full-time until November 2024, part-time since.',
+      es: 'A tiempo completo hasta noviembre de 2024; desde entonces, a tiempo parcial.',
+    },
     summary: {
       en: 'I lead the technical development of a multi-tenant cloud PBX and customer engagement platform, built largely from scratch.',
       es: 'Lidero el desarrollo técnico de una plataforma multi-tenant de PBX en la nube y comunicación con clientes, construida en gran parte desde cero.',
@@ -21,8 +25,16 @@ export const experience: readonly Job[] = [
         label: { en: 'tenants', es: 'organizaciones' },
       },
       {
+        value: { en: '2,000+', es: '+2,000' },
+        label: { en: 'users', es: 'usuarios' },
+      },
+      {
         value: { en: '~10,000', es: '~10,000' },
         label: { en: 'calls a day', es: 'llamadas al día' },
+      },
+      {
+        value: { en: '2,700', es: '2,700' },
+        label: { en: 'phone numbers', es: 'números de teléfono' },
       },
     ],
     highlights: [
@@ -174,7 +186,12 @@ export const experience: readonly Job[] = [
       en: 'I designed the frontend architecture for a cryptocurrency exchange and digital asset marketplace, and built its wallet interfaces, crypto card management and gift card features.',
       es: 'Diseñé la arquitectura frontend de un exchange de criptomonedas y mercado de activos digitales, y desarrollé las interfaces de su billetera, la gestión de tarjetas cripto y las tarjetas de regalo.',
     },
-    highlights: [],
+    highlights: [
+      {
+        en: 'Cut load times by **40%** through refactoring and better caching.',
+        es: 'Reduje los tiempos de carga en un **40%** con refactorización y un mejor uso de la caché.',
+      },
+    ],
     stack: ['Angular', 'TypeScript'],
   },
   {

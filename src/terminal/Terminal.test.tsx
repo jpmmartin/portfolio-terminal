@@ -25,6 +25,7 @@ describe('Terminal', () => {
   it('opens with the experience, and says the size of the current jobs', () => {
     expect(output().getByText('Zonitel')).toBeVisible();
     expect(output().getByText('~10,000')).toBeVisible();
+    expect(screen.getByRole('log')).toHaveTextContent('part-time since');
     expect(output().queryByText(/Mentor engineers/)).not.toBeInTheDocument();
   });
 
