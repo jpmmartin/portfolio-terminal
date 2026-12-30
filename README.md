@@ -47,7 +47,13 @@ Every text is written as `{ en: '…', es: '…' }`. Leaving one of the two out 
 
 Some facts are in more than one text, such as the title, the city, the tagline and the number of tenants. No test warns about one left behind, so search `src` for the old one.
 
-The contact card that visitors can save on their phone is written from the same content. The pictures shown when the site is shared, [`og.png`](public/og.png) and [`og-es.png`](public/og-es.png), are not: they have the name, the title and the tagline drawn on them, so they have to be made again if any of those change.
+The contact card that visitors can save on their phone is written from the same content. The pictures shown when the site is shared, [`og.png`](public/og.png) and [`og-es.png`](public/og-es.png), are not: they have the name, the title and the tagline drawn on them. If any of those change, [`share-pictures.mjs`](build/share-pictures.mjs) draws them again, with a browser that has to be installed first:
+
+```bash
+npm install --no-save playwright
+npx playwright install chromium
+node build/share-pictures.mjs
+```
 
 The commands of the terminal are listed in [`commands.ts`](src/terminal/commands.ts), and what each one prints is in [`screens.tsx`](src/terminal/screens.tsx).
 
