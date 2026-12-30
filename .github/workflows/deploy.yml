@@ -10,6 +10,12 @@ on:
 permissions:
   contents: read
 
+# Of two pushes close together, the second waits until the first is published,
+# so that the older one is never the last to arrive.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   build:
     runs-on: ubuntu-24.04
@@ -50,10 +56,6 @@ jobs:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-    # Deployments wait for each other; none is cut halfway.
-    concurrency:
-      group: pages
-      cancel-in-progress: false
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
