@@ -35,6 +35,7 @@ export const ui = {
     en: 'Type a command or press a key from the menu',
     es: 'Escriba un comando u oprima una tecla del menú',
   },
+  commandLine: { en: 'Command line', es: 'Línea de comandos' },
   typeCommand: { en: 'type a command', es: 'escriba un comando' },
   typeHere: { en: 'type here', es: 'escriba' },
   menu: { en: 'Menu', es: 'Menú' },
@@ -53,6 +54,10 @@ export const ui = {
   needsScript: {
     en: 'The terminal needs JavaScript. Everything it says is also on one page:',
     es: 'La terminal necesita JavaScript. Todo lo que dice también está en una página:',
+  },
+  notFound: {
+    en: 'The address you have dialed is not in service.',
+    es: 'La dirección que usted marcó no está en servicio.',
   },
   notAnOption: {
     en: 'Sorry, that is not a valid option:',
@@ -79,6 +84,11 @@ export const ui = {
   openTerminal: { en: 'Open the terminal', es: 'Abrir la terminal' },
   switchTheme: { en: 'Light/dark', es: 'Claro/oscuro' },
   print: { en: 'Print or PDF', es: 'Imprimir o PDF' },
+  /** Said when nothing seems to happen, which is not certain. */
+  noPrint: {
+    en: 'If no print window opens, open this page in your browser to print it or save it as a PDF.',
+    es: 'Si no se abre la ventana de impresión, abra esta página en su navegador para imprimirla o guardarla en PDF.',
+  },
   sourceCode: {
     en: 'Source code for this site',
     es: 'Código fuente de este sitio',

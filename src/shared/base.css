@@ -10,6 +10,14 @@
     'Barlow Semi Condensed', 'Barlow stand-in', 'Arial Narrow', system-ui,
     sans-serif;
 
+  /*
+   * Some browsers enlarge only the text, `--text-zoom` times: see `ZOOM_SCRIPT`.
+   * What is already large is divided by it, so as not to grow. What fills its
+   * place is multiplied by this, to grow only what fits in it. The rest grows,
+   * and can break anywhere, because a word may not fit in its line.
+   */
+  --growth: min(1, 1.15 / var(--text-zoom, 1));
+
   /* On Windows the bars are always in sight, and black by default. */
   scrollbar-color: var(--pale) var(--teal);
 }
@@ -47,12 +55,16 @@ dd {
   text-wrap: pretty;
 }
 
+body {
+  overflow-wrap: break-word;
+}
+
 /* The name, with the last surname across the edge between the two colors. What
    goes before it is 7.45em wide and the surname 2.46em, with .13em on each side
    of the edge. */
 .name {
   display: flex;
-  font: 700 var(--name) / 0.8 var(--heading);
+  font: 700 calc(var(--name) / var(--text-zoom, 1)) / 0.8 var(--heading);
   letter-spacing: -0.01em;
   white-space: nowrap;
 }
@@ -70,6 +82,16 @@ dd {
 
 .nowrap {
   white-space: nowrap;
+}
+
+:root[style*='--text-zoom'] .nowrap {
+  white-space: normal;
+}
+
+/* It goes whole to the next line, and breaks only if it does not fit there. Not
+   in a link: it would lose its underline, and Chrome would read spaces in it. */
+:root[style*='--text-zoom'] .nowrap:not(a *) {
+  display: inline-block;
 }
 
 .icon {
@@ -98,10 +120,11 @@ a {
   outline-offset: 3px;
 }
 
-/* The asterisk of a phone key, drawn with the weight of the digits. */
+/* The asterisk of a phone key, drawn with the weight of the digits. With `ch` it
+   is as large as they are when only the text is enlarged, and with `em` not. */
 .asterisk {
-  width: 0.72em;
-  height: 0.72em;
+  width: 1.41ch;
+  height: 1.41ch;
   fill: none;
   stroke: currentColor;
   stroke-width: 3.6;

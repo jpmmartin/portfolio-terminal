@@ -180,7 +180,7 @@ function extensionsOf(
 ): Extension[] {
   const key = commands.find(({ id }) => id === screen)?.key ?? '';
   return items.map(({ id, name }, index) => ({
-    number: `${key}0${index + 1}`,
+    number: `${key}${String(index + 1).padStart(2, '0')}`,
     id,
     name,
     screen,

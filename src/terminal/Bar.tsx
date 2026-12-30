@@ -29,7 +29,7 @@ export function Bar({
   children,
 }: BarProps) {
   return (
-    <div className="bar">
+    <section className="bar" aria-label={ui.commandLine[lang]}>
       <button
         ref={toggleRef}
         type="button"
@@ -47,6 +47,6 @@ export function Bar({
       <a href={contact.phone.href} aria-label={ui.phone[lang]}>
         <Icon name="phone" />
       </a>
-    </div>
+    </section>
   );
 }

@@ -1,12 +1,16 @@
 import { Fragment } from 'react';
 
-/** A web address that, when it does not fit, breaks after a slash. */
+/**
+ * An address that, when it does not fit, breaks after a slash or after its @.
+ * Those places are hidden, or Chrome would read a space in them.
+ */
 export function Address({ text }: { text: string }) {
-  return text.split('/').map((part, index) => (
+  return text.match(/[^/@]*[/@]|[^/@]+/g)?.map((part, index) => (
     <Fragment key={index}>
-      {index > 0 && '/'}
-      <wbr />
-      <span className="nowrap">{part}</span>
+      <wbr aria-hidden="true" />
+      <span className="nowrap" translate="no">
+        {part}
+      </span>
     </Fragment>
   ));
 }

@@ -1,5 +1,21 @@
 import type { SkillGroup } from './types';
 
+/** The leadership section as a row, for the paper, where it does not fit whole. */
+export const leadershipOnPaper: SkillGroup = {
+  id: 'leadership',
+  name: { en: 'Leadership', es: 'Liderazgo' },
+  skills: [
+    { en: 'Technical planning', es: 'Planificación técnica' },
+    { en: 'Mentoring', es: 'Mentoría' },
+    {
+      en: 'Code and architecture reviews',
+      es: 'Revisión de código y arquitectura',
+    },
+    { en: 'Agile practices', es: 'Prácticas ágiles' },
+    { en: 'Technical documentation', es: 'Documentación técnica' },
+  ],
+};
+
 /** The specialty first: payments and telephony. */
 export const skills: readonly SkillGroup[] = [
   {

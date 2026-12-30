@@ -7,6 +7,7 @@ import { extensions } from './commands';
 import { Terminal } from './Terminal';
 
 const prompt = () => screen.getByRole('textbox');
+const bar = (name: string) => screen.getByRole('region', { name });
 const output = () => within(screen.getByRole('log'));
 const button = (name: string | RegExp) => screen.getByRole('button', { name });
 /** What has been asked so far, each one the title of its answer. */
@@ -31,7 +32,7 @@ describe('Terminal', () => {
 
   it('answers a typed command and leaves the line ready for the next', async () => {
     await user.type(prompt(), 'contact{Enter}');
-    expect(output().getByText(contact.email)).toHaveAttribute(
+    expect(output().getByRole('link', { name: contact.email })).toHaveAttribute(
       'href',
       `mailto:${contact.email}`,
     );
@@ -88,11 +89,13 @@ describe('Terminal', () => {
   it('starts in English, and changes everything on screen to Spanish', async () => {
     await user.type(prompt(), 'about{Enter}');
     expect(output().getByText(/I lead software/)).toBeVisible();
+    expect(bar('Command line')).toContainElement(prompt());
 
     await user.type(prompt(), 'lang es{Enter}');
     expect(output().getByText(/Lidero equipos/)).toBeVisible();
     expect(output().queryByText(/I lead software/)).not.toBeInTheDocument();
     expect(output().getByText('Continuamos en español.')).toBeVisible();
+    expect(bar('Línea de comandos')).toContainElement(prompt());
     expect(document.documentElement).toHaveAttribute('lang', 'es');
     expect(document.title).toContain('Líder técnico');
     expect(initialLang('')).toBe('es');
@@ -260,6 +263,38 @@ describe('Dialing', () => {
     expect(asked().at(-1)).toBe('402');
     await wait(700);
     expect(asked()).toHaveLength(3);
+  });
+
+  it('takes two quick keys one by one when no extension starts so', async () => {
+    await user.type(prompt(), '45');
+    expect(asked()).toEqual(['2 experience', '4 projects', '5 skills']);
+    await user.type(prompt(), '24');
+    expect(asked().at(-1)).toBe('2 experience');
+    await wait(700);
+    expect(asked().at(-1)).toBe('4 projects');
+
+    await user.type(prompt(), '20');
+    await wait(1200);
+    expect(prompt()).toHaveValue('20');
+    await wait(400);
+    expect(asked().at(-1)).toBe('2 experience');
+    await wait(1600);
+    expect(asked().at(-1)).toBe('0 contact');
+    await user.type(prompt(), '405');
+    expect(asked().slice(-2)).toEqual(['4 projects', '405']);
+    expect(prompt()).toHaveValue('');
+  });
+
+  it('leaves in the line what is not only keys', async () => {
+    await user.type(prompt(), '2 zonitel{Enter}');
+    expect(asked()).toEqual(['2 experience', '2 zonitel']);
+
+    await user.click(prompt());
+    await user.paste('1987');
+    await user.keyboard('5');
+    await wait(700);
+    expect(prompt()).toHaveValue('19875');
+    expect(asked()).toHaveLength(2);
   });
 
   it('opens an extension from the pad, or typed slowly', async () => {

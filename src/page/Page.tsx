@@ -7,9 +7,10 @@ import {
   CONTACT_FILE,
   LANG_NAMES,
   pagePath,
+  SITE_URL,
   SOURCE_URL,
 } from '../content/site';
-import { skills } from '../content/skills';
+import { leadershipOnPaper, skills } from '../content/skills';
 import type { Job, Lang, Localized, Project } from '../content/types';
 import { ui } from '../content/ui';
 import { Address } from '../shared/Address';
@@ -63,8 +64,11 @@ export function Page({ lang }: { lang: Lang }) {
 
         <Section id="skills" lang={lang}>
           <dl>
-            {skills.map((group) => (
-              <div key={group.id}>
+            {[leadershipOnPaper, ...skills].map((group) => (
+              <div
+                key={group.id}
+                className={group === leadershipOnPaper ? 'on-paper' : undefined}
+              >
                 <dt>{group.name[lang]}</dt>
                 <dd>
                   <Chips
@@ -160,6 +164,12 @@ function Cover({ lang }: { lang: Lang }) {
         </nav>
         <Name />
       </div>
+      {/* Always there, so that a screen reader reads what appears in it. */}
+      <div role="status">
+        <p id="no-print" hidden>
+          {ui.noPrint[lang]}
+        </p>
+      </div>
       <div className="intro">
         <p className="role">
           <Rich text={profile.title[lang]} />
@@ -168,7 +178,13 @@ function Cover({ lang }: { lang: Lang }) {
         <p>
           <Rich text={profile.intro[lang]} />
         </p>
-        <p>{profile.facts.map((fact) => fact[lang]).join('\u00a0· ')}</p>
+        <p>
+          {profile.facts.map((fact) => fact[lang]).join('\u00a0· ')}
+          <strong className="on-paper">
+            {'\u00a0· '}
+            <a href={SITE_URL}>{SITE_URL.replace(/^https:\/\/|\/$/g, '')}</a>
+          </strong>
+        </p>
         <p>
           <Rich text={profile.availability[lang]} />
         </p>
@@ -179,7 +195,9 @@ function Cover({ lang }: { lang: Lang }) {
                 <Icon name={icon} />
                 {/* On paper nothing can be followed: it needs the address. */}
                 {name && <span className="on-screen">{name}</span>}
-                <span className={name && 'on-paper'}>{label}</span>
+                <span className={name && 'on-paper'}>
+                  <Address text={label} />
+                </span>
               </a>
             </li>
           ))}

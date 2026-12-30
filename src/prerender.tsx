@@ -11,8 +11,14 @@ import {
 import { DEFAULT_LANG, LANGS, type Lang } from './content/types';
 import { ui } from './content/ui';
 import { vcard } from './content/vcard';
+import { NotFound } from './NotFound';
 import { Page } from './page/Page';
-import { LANG_SCRIPT, THEME_SCRIPT } from './shared/preferences';
+import {
+  LANG_SCRIPT,
+  PRESS_SCRIPT,
+  THEME_SCRIPT,
+  ZOOM_SCRIPT,
+} from './shared/preferences';
 import { Terminal } from './terminal/Terminal';
 
 /** The lettering of what is seen first, asked for before the styles arrive. */
@@ -31,7 +37,15 @@ const FONTS = {
   ],
 };
 
-export const contactCard = { fileName: CONTACT_FILE, source: vcard() };
+/** What goes next to the pages, written from the same content. */
+export const files = [
+  { fileName: CONTACT_FILE, type: 'text/vcard', source: vcard() },
+  {
+    fileName: '404.html',
+    type: 'text/html',
+    source: `<!doctype html>${renderToStaticMarkup(<NotFound />)}`,
+  },
+];
 
 interface HtmlDocument {
   readonly lang: Lang;
@@ -55,7 +69,7 @@ function renderTerminal(): HtmlDocument {
         title={titleOf(lang)}
         path=""
         description={descriptions.terminal}
-        script={THEME_SCRIPT + LANG_SCRIPT}
+        script={THEME_SCRIPT + ZOOM_SCRIPT + LANG_SCRIPT + PRESS_SCRIPT}
         fonts={FONTS.terminal}
       />,
     ),
@@ -71,7 +85,9 @@ function renderTerminal(): HtmlDocument {
             </p>
           ))}
         </noscript>
-        <div id="root">
+        {/* The browser is not to translate it: it would replace the texts that
+            React has to find later. And it is already in two languages. */}
+        <div id="root" translate="no">
           {/* Until the script replaces it: see main.tsx. */}
           <div className="prerendered">
             <Terminal initialLang={lang} />
@@ -91,7 +107,7 @@ function renderPage(lang: Lang): HtmlDocument {
         title={`${profile.name} · ${ui.resume[lang]} · ${profile.title[lang]}`}
         path={pagePath(lang)}
         description={descriptions.page[lang]}
-        script={THEME_SCRIPT}
+        script={THEME_SCRIPT + ZOOM_SCRIPT}
         fonts={FONTS.page}
       />,
     ),
@@ -135,7 +151,7 @@ function Head({ lang, title, path, description, script, fonts }: HeadProps) {
       <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
       <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
       <link rel="canonical" href={url} />
-      {path &&
+      {path ? (
         LANGS.map((each) => (
           <link
             key={each}
@@ -143,12 +159,19 @@ function Head({ lang, title, path, description, script, fonts }: HeadProps) {
             hrefLang={each}
             href={SITE_URL + pagePath(each)}
           />
-        ))}
+        ))
+      ) : (
+        // Nor to offer it: see `translate`, in the terminal.
+        <meta name="google" content="notranslate" />
+      )}
       <meta property="og:type" content="profile" />
       <meta property="og:title" content={title} />
       <meta property="og:description" content={description} />
       <meta property="og:url" content={url} />
       <meta property="og:image" content={SITE_URL + picture} />
+      {/* Without its size, Facebook leaves it out the first time. */}
+      <meta property="og:image:width" content="1200" />
+      <meta property="og:image:height" content="630" />
       <meta name="twitter:card" content="summary_large_image" />
       <script dangerouslySetInnerHTML={{ __html: script }} />
       <script

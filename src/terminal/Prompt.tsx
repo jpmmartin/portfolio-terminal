@@ -2,7 +2,6 @@ import {
   useEffect,
   useRef,
   useState,
-  type ChangeEvent,
   type KeyboardEvent,
   type RefObject,
 } from 'react';
@@ -14,6 +13,12 @@ import { complete } from './interpret';
 
 /** How long a typed key waits for the rest of an extension, in milliseconds. */
 const DIALING_TIME = 600;
+
+/** Whether these digits can go on until they are an extension. */
+const starts = (digits: string) =>
+  extensions.some(({ number }) => number.startsWith(digits));
+
+const isKey = (text: string) => commands.some(({ key }) => key === text);
 
 interface PromptProps {
   lang: Lang;
@@ -50,8 +55,7 @@ export function Prompt({ lang, inputRef, onRun, onDial }: PromptProps) {
     submit(number, onDial);
   }
 
-  function handleChange(event: ChangeEvent<HTMLInputElement>) {
-    const next = event.target.value;
+  function change(before: string, next: string) {
     clearTimeout(dialing.current);
 
     // On a phone, # ends a number: `203#` is 203, even if 203 has already run.
@@ -62,14 +66,25 @@ export function Prompt({ lang, inputRef, onRun, onDial }: PromptProps) {
 
     if (extensions.some(({ number }) => number === next)) return dial(next);
 
-    // As in a phone menu, a key on an empty line acts by itself: at once, or in
-    // a moment when it can also be the start of an extension.
-    if (!value && commands.some(({ key }) => key === next)) {
-      const starts = extensions.some(({ number }) => number.startsWith(next));
-      // Right after a 0 it can also be the end of one: the terminal waits for it.
-      const ends = history.current.at(-1) === '0' && sinceDialed < KEY_TIME;
-      if (!starts || ends) return dial(next);
-      dialing.current = setTimeout(() => dial(next), DIALING_TIME);
+    // A 4 was waiting and no extension starts with 45: they are two keys.
+    const added = next.startsWith(before) ? next.slice(before.length) : '';
+    if (before && starts(before) && isKey(added) && !starts(next)) {
+      for (const digit of before) dial(digit);
+      return change('', added);
+    }
+
+    // As in a phone menu, a key on an empty line acts by itself. Right after a 0
+    // it can also be the end of an extension: the terminal waits for it.
+    const ends = history.current.at(-1) === '0' && sinceDialed < KEY_TIME;
+    if (!before && isKey(next) && (ends || !starts(next))) return dial(next);
+
+    // What can go on until it is an extension waits a moment for the rest. With
+    // only one digit left, as long as on the pad.
+    if (next.length > before.length && starts(next)) {
+      const time = next.length === 1 ? DIALING_TIME : KEY_TIME;
+      dialing.current = setTimeout(() => {
+        for (const digit of next) dial(digit);
+      }, time);
     }
     setValue(next);
   }
@@ -113,7 +128,7 @@ export function Prompt({ lang, inputRef, onRun, onDial }: PromptProps) {
           enterKeyHint="go"
           maxLength={60}
           spellCheck={false}
-          onChange={handleChange}
+          onChange={(event) => change(value, event.target.value)}
           onKeyDown={handleKeyDown}
         />
         <span className="completion" aria-hidden="true">
