@@ -8,7 +8,7 @@ import { CONTACT_FILE, SITE_URL } from './content/site';
 import { leadershipOnPaper, skills } from './content/skills';
 import { LANGS } from './content/types';
 import { ui } from './content/ui';
-import { contactCard, renderDocument } from './prerender';
+import { files, renderDocument } from './prerender';
 import { texts } from './test-texts';
 
 /** Puts one of the HTML files in the document, as a browser would. */
@@ -290,9 +290,27 @@ describe('the terminal', () => {
   });
 });
 
+describe('the page of the errors', () => {
+  it('leads to the terminal and the page from any address', () => {
+    const page = files.find(({ fileName }) => fileName === '404.html');
+    const { body } = new DOMParser().parseFromString(page!.source, 'text/html');
+    const links = [...body.querySelectorAll('a')].map(({ href }) => href);
+    expect(links).toEqual([
+      `${SITE_URL}?lang=en`,
+      `${SITE_URL}en/`,
+      `${SITE_URL}?lang=es`,
+      `${SITE_URL}es/`,
+    ]);
+    for (const lang of LANGS) {
+      expect(body.textContent).toContain(ui.notFound[lang]);
+    }
+  });
+});
+
 describe('the contact card', () => {
   it('has the phone and the email that the site shows', () => {
-    const lines = contactCard.source.split('\r\n');
+    const card = files.find(({ fileName }) => fileName === CONTACT_FILE);
+    const lines = card!.source.split('\r\n');
     expect(lines.at(0)).toBe('BEGIN:VCARD');
     expect(lines).toContain('N:Moreno Martín;Juan Pablo;;;');
     expect(lines).toContain(`EMAIL:${contact.email}`);

@@ -55,6 +55,10 @@ export const ui = {
     en: 'The terminal needs JavaScript. Everything it says is also on one page:',
     es: 'La terminal necesita JavaScript. Todo lo que dice también está en una página:',
   },
+  notFound: {
+    en: 'The address you have dialed is not in service.',
+    es: 'La dirección que usted marcó no está en servicio.',
+  },
   notAnOption: {
     en: 'Sorry, that is not a valid option:',
     es: 'Lo sentimos, esa no es una opción válida:',

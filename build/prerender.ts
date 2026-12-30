@@ -7,8 +7,8 @@ const RENDERER = '/src/prerender.tsx';
 
 /**
  * Writes the content into the HTML entry points, so every page can be read,
- * indexed and printed without running JavaScript. It also writes the contact
- * card, which comes from the same content.
+ * indexed and printed without running JavaScript. It also writes the files that
+ * come from the same content: the contact card and the page of the errors.
  */
 export function prerender(): Plugin {
   let built: Promise<Renderer> | undefined;
@@ -36,16 +36,21 @@ export function prerender(): Plugin {
       },
     },
     async generateBundle() {
-      const { contactCard } = await load();
-      this.emitFile({ type: 'asset', ...contactCard });
+      const { files } = await load();
+      for (const { fileName, source } of files) {
+        this.emitFile({ type: 'asset', fileName, source });
+      }
     },
     configureServer(server) {
       server.middlewares.use((request, response, next) => {
         load(server)
-          .then(({ contactCard }) => {
-            if (request.url !== `/${contactCard.fileName}`) return next();
-            response.setHeader('Content-Type', 'text/vcard; charset=utf-8');
-            response.end(contactCard.source);
+          .then(({ files }) => {
+            const file = files.find(
+              (each) => request.url === `/${each.fileName}`,
+            );
+            if (!file) return next();
+            response.setHeader('Content-Type', `${file.type}; charset=utf-8`);
+            response.end(file.source);
           })
           .catch(next);
       });

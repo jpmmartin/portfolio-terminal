@@ -11,6 +11,7 @@ import {
 import { DEFAULT_LANG, LANGS, type Lang } from './content/types';
 import { ui } from './content/ui';
 import { vcard } from './content/vcard';
+import { NotFound } from './NotFound';
 import { Page } from './page/Page';
 import {
   LANG_SCRIPT,
@@ -36,7 +37,15 @@ const FONTS = {
   ],
 };
 
-export const contactCard = { fileName: CONTACT_FILE, source: vcard() };
+/** What goes next to the pages, written from the same content. */
+export const files = [
+  { fileName: CONTACT_FILE, type: 'text/vcard', source: vcard() },
+  {
+    fileName: '404.html',
+    type: 'text/html',
+    source: `<!doctype html>${renderToStaticMarkup(<NotFound />)}`,
+  },
+];
 
 interface HtmlDocument {
   readonly lang: Lang;
