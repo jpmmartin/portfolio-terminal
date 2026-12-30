@@ -35,6 +35,7 @@ export const ui = {
     en: 'Type a command or press a key from the menu',
     es: 'Escriba un comando u oprima una tecla del menú',
   },
+  commandLine: { en: 'Command line', es: 'Línea de comandos' },
   typeCommand: { en: 'type a command', es: 'escriba un comando' },
   typeHere: { en: 'type here', es: 'escriba' },
   menu: { en: 'Menu', es: 'Menú' },

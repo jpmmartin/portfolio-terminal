@@ -7,6 +7,7 @@ import { extensions } from './commands';
 import { Terminal } from './Terminal';
 
 const prompt = () => screen.getByRole('textbox');
+const bar = (name: string) => screen.getByRole('region', { name });
 const output = () => within(screen.getByRole('log'));
 const button = (name: string | RegExp) => screen.getByRole('button', { name });
 /** What has been asked so far, each one the title of its answer. */
@@ -88,11 +89,13 @@ describe('Terminal', () => {
   it('starts in English, and changes everything on screen to Spanish', async () => {
     await user.type(prompt(), 'about{Enter}');
     expect(output().getByText(/I lead software/)).toBeVisible();
+    expect(bar('Command line')).toContainElement(prompt());
 
     await user.type(prompt(), 'lang es{Enter}');
     expect(output().getByText(/Lidero equipos/)).toBeVisible();
     expect(output().queryByText(/I lead software/)).not.toBeInTheDocument();
     expect(output().getByText('Continuamos en español.')).toBeVisible();
+    expect(bar('Línea de comandos')).toContainElement(prompt());
     expect(document.documentElement).toHaveAttribute('lang', 'es');
     expect(document.title).toContain('Líder técnico');
     expect(initialLang('')).toBe('es');
