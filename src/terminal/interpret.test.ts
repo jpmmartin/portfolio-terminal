@@ -21,13 +21,14 @@ describe('interpret', () => {
       'modo oscuro',
       'currículum',
       'limpiar',
+      'menú',
     ]) {
       expect(interpret(word), word).toHaveProperty('lang', 'es');
     }
   });
 
   it('keeps the language after a word that works in both', () => {
-    for (const word of ['help', 'skills', 'menú', 'cv', '2']) {
+    for (const word of ['help', 'skills', 'menu', 'résumé', 'cv', '2']) {
       expect(interpret(word), word).not.toHaveProperty('lang');
     }
   });

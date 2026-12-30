@@ -94,9 +94,11 @@ export function interpret(input: string): Request {
 
   // Whoever asks in Spanish gets the answer in Spanish. English does not switch
   // back: as in any terminal, its words are the usual ones in every language.
+  // With its accent, `menú` is only Spanish.
+  const accented = withoutAccents(input) !== input.toLowerCase();
   const inSpanish =
     wordsOf(command, 'es').includes(word) &&
-    !wordsOf(command, 'en').includes(word);
+    (accented || !wordsOf(command, 'en').includes(word));
   const lang = inSpanish ? { lang: 'es' as const } : {};
 
   switch (command.id) {
