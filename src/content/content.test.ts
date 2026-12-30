@@ -5,7 +5,7 @@ import { formatPeriod } from './format';
 import * as profile from './profile';
 import { pluginsNote, projects } from './projects';
 import { descriptions } from './site';
-import { skills } from './skills';
+import { leadershipOnPaper, skills } from './skills';
 import { ui } from './ui';
 
 describe('content', () => {
@@ -14,6 +14,7 @@ describe('content', () => {
     projects,
     pluginsNote,
     skills,
+    leadershipOnPaper,
     descriptions,
     ui,
     ...Object.values(profile),

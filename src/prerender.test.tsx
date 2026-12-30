@@ -5,7 +5,7 @@ import { formatPeriod, inLang } from './content/format';
 import { contact, education, leadership, profile } from './content/profile';
 import { pluginsNote, projects } from './content/projects';
 import { CONTACT_FILE, SITE_URL } from './content/site';
-import { skills } from './content/skills';
+import { leadershipOnPaper, skills } from './content/skills';
 import { LANGS } from './content/types';
 import { ui } from './content/ui';
 import { contactCard, renderDocument } from './prerender';
@@ -46,6 +46,7 @@ describe.each(LANGS)('the page in %s', (lang) => {
   it('says on the cover which roles are sought and how to make contact', () => {
     // On paper there is no other place for it: the footer is not printed.
     const cover = screen.getByRole('banner');
+    expect(cover).toHaveTextContent('jpmmartin.github.io/portfolio-terminal');
     expect(cover).toHaveTextContent(profile.availability[lang]);
     for (const { label } of [contact.phone, contact.linkedin, contact.github]) {
       expect(cover).toHaveTextContent(label);
@@ -66,6 +67,8 @@ describe.each(LANGS)('the page in %s', (lang) => {
     // `focus` sums up in the terminal what the page tells job by job.
     const about = { ...profile, focus: [] };
     has(document.body, [about, leadership, education, pluginsNote, skills]);
+    // The one for the paper, where the section of its name is not printed.
+    has(document.querySelector('.on-paper dd'), leadershipOnPaper.skills);
     expect(document.body).toHaveTextContent(education.years);
     for (const { company, stack, url, location, ...job } of experience) {
       has(itemOf(company), job);

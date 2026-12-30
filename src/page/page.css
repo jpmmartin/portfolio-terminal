@@ -178,8 +178,10 @@ nav :is(a, button):hover,
   border-bottom: 1.5px solid;
 }
 
-.on-paper {
-  display: none;
+@media screen {
+  .on-paper {
+    display: none !important;
+  }
 }
 
 /* Under the button that did nothing. */
@@ -465,6 +467,7 @@ dd .chips {
 
 .cards {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 18px;
   margin-top: 26px;
 }
@@ -642,7 +645,15 @@ footer.band::before {
   }
 
   .figures {
-    grid-template-columns: repeat(4, max-content);
+    grid-template-columns: repeat(4, minmax(min-content, max-content));
+  }
+}
+
+/* On a phone, the email takes a little of the margin if it needs it to be whole. */
+@media (max-width: 639px) {
+  .intro ul,
+  .contact {
+    margin-right: -12px;
   }
 }
 
@@ -893,7 +904,7 @@ footer.band::before {
     line-height: 1.33;
   }
 
-  /* The leadership section is left out so that it fits on two sheets. */
+  /* The leadership section is a row of the skills: so it fits on two sheets. */
   nav,
   [role='status'],
   .handset,
@@ -949,10 +960,6 @@ footer.band::before {
     border: 0;
   }
 
-  .on-paper {
-    display: inline;
-  }
-
   .band {
     padding: 8pt 0 0 !important;
   }
@@ -980,7 +987,8 @@ footer.band::before {
   }
 
   h3 a,
-  .lead a {
+  .lead a,
+  .intro a {
     text-decoration: none;
   }
 

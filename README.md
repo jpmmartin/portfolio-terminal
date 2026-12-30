@@ -6,11 +6,11 @@ The portfolio of Juan Pablo Moreno Martín, technical lead and full-stack engine
 
 It comes in two versions with the same content, each in English and Spanish:
 
-| Address                                              | What it is                                                                              |
-| ---------------------------------------------------- | --------------------------------------------------------------------------------------- |
-| <https://jpmmartin.github.io/portfolio-terminal/>    | A terminal that works like a phone menu: press a key on the dial pad, or type a command |
-| <https://jpmmartin.github.io/portfolio-terminal/en/> | A normal page with everything on it, for reading, printing or saving as PDF             |
-| <https://jpmmartin.github.io/portfolio-terminal/es/> | The same page in Spanish                                                                |
+| Version                                                      | What it is                                                                                                                                       |
+| ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| [Terminal](https://jpmmartin.github.io/portfolio-terminal/)  | It works like a phone menu: press a key on the dial pad, or type a command                                                                       |
+| [Page](https://jpmmartin.github.io/portfolio-terminal/en/)   | A normal page with everything on it. Printed or saved as PDF, it is a résumé of two sheets, with the leadership section as one row of the skills |
+| [Página](https://jpmmartin.github.io/portfolio-terminal/es/) | The same page in Spanish                                                                                                                         |
 
 ## Using the terminal
 
@@ -39,7 +39,7 @@ Everything the site says about me is in [`src/content`](src/content), and both t
 
 - [`profile.ts`](src/content/profile.ts): name, title, introduction, leadership, education and contact details
 - [`experience.ts`](src/content/experience.ts): jobs, in the order they are shown
-- [`projects.ts`](src/content/projects.ts) and [`skills.ts`](src/content/skills.ts)
+- [`projects.ts`](src/content/projects.ts) and [`skills.ts`](src/content/skills.ts), which also has the row that sums up the leadership on paper
 - [`ui.ts`](src/content/ui.ts): the words of the interface
 - [`site.ts`](src/content/site.ts): the public address, to change if the site moves to its own domain, and the descriptions for search engines
 
