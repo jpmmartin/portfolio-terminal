@@ -10,6 +10,12 @@ const KEYS = { lang: 'lang', theme: 'theme' } as const;
  * browser goes back to a page as it was before the choice.
  */
 export const THEME_SCRIPT = `(f=>{f();addEventListener('pageshow',f)})(()=>{try{const t=localStorage.getItem('${KEYS.theme}');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch{}});`;
+/**
+ * How much the browser enlarges the text and nothing else, as those inside other
+ * apps do on Android with the letter size of the phone. See `.name`. Firefox can
+ * also do it later, so it is measured again when the name changes size.
+ */
+export const ZOOM_SCRIPT = `{const r=document.documentElement,f=()=>{r.style.fontSize='100px';const z=parseFloat(getComputedStyle(r).fontSize)/100;r.style.fontSize='';r.style.setProperty('--text-zoom',z===1?'':z)};f();addEventListener('load',()=>new ResizeObserver(()=>requestAnimationFrame(f)).observe(document.querySelector('h1')))}`;
 export const LANG_SCRIPT = `try{const l=new URLSearchParams(location.search).get('lang')??localStorage.getItem('${KEYS.lang}');if(l==='es')document.documentElement.lang=l}catch{}`;
 
 /**

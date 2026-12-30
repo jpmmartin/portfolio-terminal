@@ -12,7 +12,12 @@ import { DEFAULT_LANG, LANGS, type Lang } from './content/types';
 import { ui } from './content/ui';
 import { vcard } from './content/vcard';
 import { Page } from './page/Page';
-import { LANG_SCRIPT, PRESS_SCRIPT, THEME_SCRIPT } from './shared/preferences';
+import {
+  LANG_SCRIPT,
+  PRESS_SCRIPT,
+  THEME_SCRIPT,
+  ZOOM_SCRIPT,
+} from './shared/preferences';
 import { Terminal } from './terminal/Terminal';
 
 /** The lettering of what is seen first, asked for before the styles arrive. */
@@ -55,7 +60,7 @@ function renderTerminal(): HtmlDocument {
         title={titleOf(lang)}
         path=""
         description={descriptions.terminal}
-        script={THEME_SCRIPT + LANG_SCRIPT + PRESS_SCRIPT}
+        script={THEME_SCRIPT + ZOOM_SCRIPT + LANG_SCRIPT + PRESS_SCRIPT}
         fonts={FONTS.terminal}
       />,
     ),
@@ -93,7 +98,7 @@ function renderPage(lang: Lang): HtmlDocument {
         title={`${profile.name} · ${ui.resume[lang]} · ${profile.title[lang]}`}
         path={pagePath(lang)}
         description={descriptions.page[lang]}
-        script={THEME_SCRIPT}
+        script={THEME_SCRIPT + ZOOM_SCRIPT}
         fonts={FONTS.page}
       />,
     ),

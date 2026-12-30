@@ -164,6 +164,10 @@ b {
   overflow-wrap: anywhere;
 }
 
+:root[style*='--text-zoom'] .echo {
+  flex-wrap: wrap;
+}
+
 .caller {
   flex: none;
   color: var(--soft);
@@ -173,7 +177,6 @@ kbd {
   display: inline-block;
   flex: none;
   min-width: 24px;
-  height: 24px;
   border-radius: 6px;
   background: var(--amber);
   color: var(--teal);
@@ -420,8 +423,8 @@ dd {
 /* The block of a terminal, until there is a text with a caret in it. */
 .cursor {
   position: absolute;
+  inset-block: 0;
   width: 1ch;
-  height: 24px;
   background: var(--amber);
 }
 
@@ -438,8 +441,11 @@ dd {
 
 /* Next to the cursor, not under it. */
 .hint {
-  margin-left: 1.7ch;
-  font-size: 14px;
+  margin-left: 1.5ch;
+}
+
+.hint .narrow {
+  font-size: calc(14px / var(--text-zoom, 1));
 }
 
 /* ---------- Dial pad ---------- */
@@ -474,7 +480,7 @@ dd {
   border-radius: 12px;
   background: #fff;
   font-weight: 600;
-  font-size: 15.5px;
+  font-size: calc(15.5px * var(--growth));
   line-height: 1.1;
   text-decoration: none;
   user-select: none;
@@ -502,7 +508,7 @@ dd {
 
 .key .symbol {
   font-weight: 700;
-  font-size: 22px;
+  font-size: calc(22px * var(--growth));
   line-height: 0.86;
 }
 
@@ -531,12 +537,12 @@ dd {
     padding-inline: 8px 4px;
   }
 
-  .hint {
-    font-size: 12px;
+  .hint .narrow {
+    font-size: calc(12px / var(--text-zoom, 1));
   }
 
   .key {
-    font-size: 14px;
+    font-size: calc(14px * var(--growth));
   }
 }
 
@@ -602,11 +608,14 @@ dd {
   }
 
   .hint {
+    margin-left: 1.7ch;
+  }
+
+  .hint .narrow {
     font-size: inherit;
   }
 
   .prompt .cursor {
-    height: 100%;
     background: var(--action);
   }
 
@@ -646,7 +655,7 @@ dd {
   }
 
   .key {
-    font-size: clamp(12px, 2vw, 15.5px);
+    font-size: calc(clamp(12px, 2vw, 15.5px) * var(--growth));
   }
 }
 
@@ -700,7 +709,6 @@ dd {
 
   kbd {
     min-width: 1.5em;
-    height: 1.5em;
     font-size: 1.03em;
     line-height: 1.5;
   }
@@ -760,6 +768,7 @@ dd {
   }
 
   .menu kbd {
+    align-self: start;
     margin: 0;
   }
 
@@ -808,11 +817,13 @@ dd {
     gap: 5px;
     border-width: 6px;
     border-radius: 20px;
-    font-size: clamp(14.5px, 4.2cqw, max(21px, 1.09vw));
+    font-size: calc(clamp(14.5px, 4.2cqw, max(21px, 1.09vw)) * var(--growth));
   }
 
   .key .symbol {
-    font-size: clamp(30px, min(11cqw, 6vh), max(58px, 3vw));
+    font-size: calc(
+      clamp(30px, min(11cqw, 6vh), max(58px, 3vw)) * var(--growth)
+    );
   }
 
   .pad > p {

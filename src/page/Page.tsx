@@ -179,7 +179,9 @@ function Cover({ lang }: { lang: Lang }) {
                 <Icon name={icon} />
                 {/* On paper nothing can be followed: it needs the address. */}
                 {name && <span className="on-screen">{name}</span>}
-                <span className={name && 'on-paper'}>{label}</span>
+                <span className={name && 'on-paper'}>
+                  <Address text={label} />
+                </span>
               </a>
             </li>
           ))}

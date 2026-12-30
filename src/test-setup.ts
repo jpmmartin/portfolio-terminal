@@ -12,4 +12,5 @@ afterEach(() => {
   vi.unstubAllEnvs();
   localStorage.clear();
   delete document.documentElement.dataset['theme'];
+  document.documentElement.removeAttribute('style');
 });

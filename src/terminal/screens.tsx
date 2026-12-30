@@ -275,7 +275,9 @@ function Contact({ lang }: ScreenProps) {
         <div>
           <dt>{ui.email[lang]}</dt>
           <dd>
-            <a href={`mailto:${contact.email}`}>{contact.email}</a>
+            <a href={`mailto:${contact.email}`}>
+              <Address text={contact.email} />
+            </a>
           </dd>
         </div>
         <div>

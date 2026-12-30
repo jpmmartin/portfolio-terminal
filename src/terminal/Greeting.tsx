@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { contact, profile } from '../content/profile';
 import type { Lang } from '../content/types';
 import { ui } from '../content/ui';
+import { Address } from '../shared/Address';
 import { Rich } from '../shared/Rich';
 import { Run } from './run';
 
@@ -19,7 +20,9 @@ export function Greeting({ lang }: { lang: Lang }) {
           <span>
             {profile.facts.map((fact) => fact[lang]).join('\u00a0· ')}
           </span>{' '}
-          <a href={`mailto:${contact.email}`}>{contact.email}</a>
+          <a href={`mailto:${contact.email}`}>
+            <Address text={contact.email} />
+          </a>
         </span>
       </p>
       <p className="wide">

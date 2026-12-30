@@ -227,6 +227,31 @@ describe('the terminal', () => {
     await vi.waitFor(() => expect(replace).toHaveBeenCalledWith('./es/'));
   });
 
+  it('keeps the name in its place when only the text is enlarged', async () => {
+    open('/index.html');
+    // The window where the script runs, which is not the one of the tests.
+    const { jsdom } = globalThis as unknown as { jsdom: { window: Window } };
+    vi.spyOn(jsdom.window, 'getComputedStyle').mockReturnValueOnce({
+      fontSize: '130px',
+    } as CSSStyleDeclaration);
+    runScript();
+    const { style } = document.documentElement;
+    expect(style.getPropertyValue('--text-zoom')).toBe('1.3');
+
+    // It is measured again when the name changes size.
+    class ResizeObserver {
+      observe: () => void;
+      constructor(measure: () => void) {
+        this.observe = measure;
+      }
+    }
+    Object.assign(jsdom.window, { ResizeObserver });
+    window.dispatchEvent(new Event('load'));
+    await vi.waitFor(() =>
+      expect(style.getPropertyValue('--text-zoom')).toBe(''),
+    );
+  });
+
   it('comes with its first screen, and with links that need no script', () => {
     open('/index.html');
     expect(canonical()).toHaveAttribute('href', SITE_URL);

@@ -31,7 +31,7 @@ describe('Terminal', () => {
 
   it('answers a typed command and leaves the line ready for the next', async () => {
     await user.type(prompt(), 'contact{Enter}');
-    expect(output().getByText(contact.email)).toHaveAttribute(
+    expect(output().getByRole('link', { name: contact.email })).toHaveAttribute(
       'href',
       `mailto:${contact.email}`,
     );
